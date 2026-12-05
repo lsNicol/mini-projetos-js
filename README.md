@@ -1,0 +1,18 @@
+# JS Mini Projects
+
+Small JavaScript projects I build while studying. Each one lives in its own folder and is published with GitHub Pages at `https://lsnicol.github.io/mini-projetos-js/<folder>/`.
+
+## Projects
+
+<!-- PROJETOS:START -->
+<!-- PROJETOS:END -->
+
+---
+
+# Mini projetos JS
+
+Pequenos projetos em JavaScript que faço enquanto estudo. Cada um fica em sua própria pasta e é publicado com GitHub Pages em `https://lsnicol.github.io/mini-projetos-js/<pasta>/`.
+
+## Projetos
+
+A lista acima (entre os marcadores `PROJETOS`) é atualizada pelo comando `projeto`: nome, descrição e link da demo.
