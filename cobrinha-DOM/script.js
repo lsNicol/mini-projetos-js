@@ -22,9 +22,11 @@ function initMapa(){
   }
 }
 
+let fruta = [];
+
 function updMapa(){
   matriz.forEach(linha => linha.fill(0));
-  //logica do tomate
+  matriz[fruta[0]][fruta[1]] = 2;
   cobra.forEach(([i, j]) => matriz[i][j] = 1);
 }
 
@@ -39,8 +41,9 @@ function renderMapa(){
         if (i === I && j === J)
           celulas[i][j].classList.add("cabeca");
       }
-      else if (matriz[i][j] === 2)
+      else if (matriz[i][j] === 2){
         celulas[i][j].classList.add("comida");
+      }
     }
   }
 }
@@ -53,6 +56,21 @@ document.addEventListener("keydown", (event) =>{
   else return;
 });
 
+function carregarFruta(){
+  const randomInt = (max, min = 0) =>{
+    return Math.floor(Math.random() * (max-min+1)) + min;
+  }
+  let rI, rJ;
+  while (true) {
+    rJ = randomInt(width-1);
+    rI = randomInt(height-1);
+    const bateuNaCobra = cobra.some(([ci, cj]) => ci === rI && cj === rJ);
+    if (!bateuNaCobra)
+      break;
+  }
+  fruta = [rI, rJ];
+}
+
 function caminhar(){
   let [i, j] = cobra[cobra.length - 1];
 
@@ -64,13 +82,18 @@ function caminhar(){
   i = (i + height) % height;
   j = (j + width) % width;
 
-  cobra.push([i, j]);
-  cobra.shift();
+  if (matriz[i][j] === 2){
+    carregarFruta();
+  } else{
+    cobra.shift();
+  }
 
+  cobra.push([i, j]);
   updMapa();
   renderMapa();
 }
 
+carregarFruta();
 initMapa();
 updMapa();
 renderMapa();

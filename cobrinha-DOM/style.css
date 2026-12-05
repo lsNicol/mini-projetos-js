@@ -27,6 +27,10 @@ body{
   height: 20px;
 }
 
+.comida{
+  background-color: yellow;
+}
+
 .cobra{
   background-color: tomato;
   border-radius: 9999px;
