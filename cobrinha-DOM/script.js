@@ -75,6 +75,14 @@ initMapa();
 updMapa();
 renderMapa();
 
-if(running){
-  setInterval(caminhar, 200);
-}
+setInterval(() => {
+  if (running) {
+    caminhar();
+  }
+}, 200);
+
+const encerrar = document.getElementById("stop");
+encerrar.addEventListener("click", () => {
+  running = !running;
+  encerrar.textContent = running? "Encerrar" : "Retomar";
+});

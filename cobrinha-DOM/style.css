@@ -10,6 +10,7 @@ body{
   min-height: 100dvh;
   align-items: center;
   justify-content: center;
+  gap: 8px;
 }
 
 .mapa{
@@ -33,4 +34,9 @@ body{
 
 .cabeca{
   background-image: url(cabeca.jpg);
+}
+
+#stop{
+  padding: 12px 16px;
+  
 }
