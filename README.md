@@ -5,7 +5,6 @@ Small JavaScript projects I build while studying. Each one lives in its own fold
 ## Projects
 
 <!-- PROJETOS:START -->
-- [teste](https://lsnicol.github.io/mini-projetos-js/teste/) — descrição em breve
 <!-- PROJETOS:END -->
 
 ---
