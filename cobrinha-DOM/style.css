@@ -30,3 +30,7 @@ body{
   background-color: tomato;
   border-radius: 9999px;
 }
+
+.cabeca{
+  background-image: url(cabeca.jpg);
+}

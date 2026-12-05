@@ -4,6 +4,7 @@ const cobra = [[10, 15], [10, 16]];
 let celulas = [];
 
 let matriz = Array.from({length: height}, () => new Array(width).fill(0));
+let running = true;
 
 /*Regras:
  * Chao = 0, Cobra = 1, Comida = 2
@@ -28,11 +29,16 @@ function updMapa(){
 }
 
 function renderMapa(){
+  const [I, J] = cobra[cobra.length - 1];
+
   for (let i = 0; i < height; i++){
     for (let j = 0; j < width; j++){
       celulas[i][j].className = "celula";
-      if (matriz[i][j] === 1)
+      if (matriz[i][j] === 1){ 
         celulas[i][j].classList.add("cobra");
+        if (i === I && j === J)
+          celulas[i][j].classList.add("cabeca");
+      }
       else if (matriz[i][j] === 2)
         celulas[i][j].classList.add("comida");
     }
@@ -42,23 +48,33 @@ function renderMapa(){
 let direcao = 'd';
 
 document.addEventListener("keydown", (event) =>{
-  let [i, j] = cobra[cobra.length - 1]; 
-  if (event.key === 'w') i--;
-  else if (event.key === 's') i++;
-  else if (event.key === 'a') j--;
-  else if (event.key === 'd') j++;
+  if (['w', 'd', 'a', 's'].includes(event.key))
+    direcao = event.key;
   else return;
-  
+});
+
+function caminhar(){
+  let [i, j] = cobra[cobra.length - 1];
+
+  if (direcao === 'w') i--;
+  else if (direcao === 's') i++;
+  else if (direcao === 'a') j--;
+  else if (direcao === 'd') j++;
+
   i = (i + height) % height;
   j = (j + width) % width;
 
   cobra.push([i, j]);
   cobra.shift();
+
   updMapa();
   renderMapa();
-});
+}
 
 initMapa();
 updMapa();
 renderMapa();
 
+if(running){
+  setInterval(caminhar, 200);
+}
