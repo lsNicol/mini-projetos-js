@@ -1,4 +1,32 @@
-body {
-  font-family: sans-serif;
-  margin: 2rem;
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  display: flex;
+  flex-flow: column;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+}
+
+.mapa{
+  display: grid;
+  background-color: #70d090;
+  grid-template-columns: repeat(30, 20px);
+  grid-template-rows: repeat(20, 20px);
+  border: 1px solid black;
+}
+
+.celula{
+  background-color: #70d090;
+  width: 20px;
+  height: 20px;
+}
+
+.cobra{
+  background-color: tomato;
+  border-radius: 9999px;
 }
