@@ -6,7 +6,6 @@ Small JavaScript projects I build while studying. Each one lives in its own fold
 
 <!-- PROJETOS:START -->
 - [jogo da cobrinha DOM (JS puro)](https://lsnicol.github.io/mini-projetos-js/jogo-da-cobrinha-dom-js-puro/) — descrição em breve
-- [Cobrinha Teste (DOM)](https://lsnicol.github.io/mini-projetos-js/cobrinha-teste-dom/) — descrição em breve
 <!-- PROJETOS:END -->
 
 ---
