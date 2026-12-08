@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+<style>
+body{
+ font-family: Arial, Helvetica, sans-serif;
+  background: #e9ecef;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px; 
+}
+.calculadora{
+  width:300px;
+  background: #212529;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+#visor{background: #111;
+  color: #fff;
+  font-size: 2.2rem;
+  text-align: right;
+  padding: 20px 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  min-height: 72px;
+  overflow: hidden;
+}
+.teclas{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+button {
+  padding: 18px 0;
+  font-size: 1.2rem;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #495057;
+  color: #fff;
+}
+button:hover { filter: brightness(1.15); }
+button:active { transform: scale(0.96); }
+.op { background: #f08c00; }
+#igual { background: #2f9e44; grid-row: span 2; }
+.zero { grid-column: span 2; }
+
+</style>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calculadora">
+    <div id="visor">0</div>
+
+    <div class="teclas">
+      <button id="limpar">C</button>
+      <button id="apagar">⌫</button>
+      <button class="op">/</button>
+      <button class="op">*</button>
+
+      <button class="num">7</button>
+      <button class="num">8</button>
+      <button class="num">9</button>
+      <button class="op">-</button>
+
+      <button class="num">4</button>
+      <button class="num">5</button>
+      <button class="num">6</button>
+      <button class="op">+</button>
+
+      <button class="num">1</button>
+      <button class="num">2</button>
+      <button class="num">3</button>
+      <button id="igual">=</button>
+
+      <button class="num zero">0</button>
+      <button id="ponto">.</button>
+    </div>
+  </div>
+
+  <script>
+    const visor = document.querySelector("#visor");
+    const numeros = document.querySelectorAll(".num");
+    const operators = document.querySelectorAll(".op");
+    const igual = document.querySelector("#igual");
+    const limpar = document.querySelector("#limpar");
+    const apagar = document.querySelector("#apagar");
+    const ponto = document.querySelector("#ponto");
+
+    const vals = [...numeros, ...operators, ponto];
+    vals.forEach(botao => {
+      botao.addEventListener("click", () => {
+        if (visor.textContent === "0") visor.textContent = botao.textContent;
+        else visor.textContent += botao.textContent;
+      });
+    });
+    igual.addEventListener("click", () => {
+       visor.textContent = eval(visor.textContent).toString().slice(0, 8);
+    });
+    limpar.addEventListener("click", () => {
+      visor.textContent = "0";
+    });
+    apagar.addEventListener("click", () => {
+      visor.textContent = visor.textContent.slice(0, -1) || "0";
+    });
+  </script>
+</body>
+</html>
