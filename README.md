@@ -7,6 +7,7 @@ Small JavaScript projects I build while studying. Each one lives in its own fold
 <!-- PROJETOS:START -->
 - [jogo da cobrinha DOM (JS puro)](https://lsnicol.github.io/mini-projetos-js/cobrinha-DOM/) — descrição em breve
 - [Calculadora-DOM](https://github.com/lsNicol/mini-projetos-js/tree/main/calculadora-dom) — descrição em breve
+- [wishlist-crud](https://github.com/lsNicol/mini-projetos-js/tree/main/wishlist-crud) — descrição em breve
 <!-- PROJETOS:END -->
 
 ---
