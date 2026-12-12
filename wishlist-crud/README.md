@@ -1,6 +1,8 @@
 # wishlist-crud
 
-Código: https://github.com/lsNicol/mini-projetos-js/tree/main/wishlist-crud
+> [!IMPORTANT]
+> Este projeto mudou para um repositório próprio: **[wishes-wishlist-crud](https://github.com/lsNicol/wishes-wishlist-crud)**.
+> O código nesta pasta não será mais atualizado.
 
 ## Características
 
